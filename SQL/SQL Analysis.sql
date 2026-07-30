@@ -87,8 +87,17 @@ select week,
 
 select week,avg(ach) as Average_sales from daily_sales group by week having avg(ach) > 35000;
 select date,ach as total_sales from daily_sales where ach > 20000;
-select week,sum(ach) as Total_sales from daily_sales group by week having sum(ach) > 150000;
-select week,sum(ach) as Total_sales from daily_sales where ach > 20000 group by week having sum(ach) > 150000;
+
+select week,
+sum(ach) as Total_sales from daily_sales 
+group by week having 
+sum(ach) > 150000;
+
+select week,
+sum(ach) as Total_sales from daily_sales 
+where ach > 20000 
+group by week having 
+sum(ach) > 150000;
 
 --(Q) Week 2 Sales dropped by 18%.Find which week had the highest avg(Average bill value) 
 --and Show weeks with revenue Above 200000
